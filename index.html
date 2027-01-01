@@ -265,22 +265,25 @@ dialog[open]{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 {
 const AMZ = "a Amazon";
 const books = [
-  {id:"carnestoltes", t:"Carnestoltes", when:"febrer, abans de Quaresma", m:1, col:"#8e24aa", status:"next", url:"",
+  {id:"carnestoltes", out:"2027-01-20", t:"Carnestoltes", when:"febrer, abans de Quaresma", m:1, col:"#8e24aa", status:"next", url:"",
    trad:"Durant el Carnestoltes tot s'hi val: ens disfressem, sortim a la rua i el Rei Carnestoltes mana a tothom. Comença el Dijous Gras i acaba amb l'enterrament de la sardina, quan arriba la Vella Quaresma amb les seves set cames, una per a cada setmana fins a Pasqua.",
    ins:["El Rei i la Reina Carnestoltes","Pirates, princeses, astronautes i moltes disfresses","La rua, la comparsa i el confeti","Dijous Gras, la Vella Quaresma i la sardina","Una màscara per retallar i diploma"]},
-  {id:"tres-tombs", t:"Els Tres Tombs", when:"al voltant del 17 de gener", m:0, col:"#6d4c41", status:"soon", url:"",
+  {id:"tres-tombs", out:"2027-01-07", t:"Els Tres Tombs", when:"al voltant del 17 de gener", m:0, col:"#6d4c41", status:"soon", url:"",
    trad:"Per Sant Antoni Abat, patró dels animals, molts pobles celebren els Tres Tombs: cavalls guarnits, carros, tartanes i carruatges fan tres voltes pels carrers. A la segona volta, el mossèn beneeix els animals, i la gent també hi porta gossos, gats i ocells.",
    ins:["Sant Antoni i el seu porquet","El banderer, el traginer i els cavalls guarnits","Carros, tartanes i el carruatge","La benedicció dels animals i el pa beneït","Laberint, diferències, guarneix el teu cavall i diploma"]},
-  {id:"reis", t:"Els Reis", when:"5 i 6 de gener", m:0, col:"#1e88e5", status:"ok", url:"https://amzn.eu/d/07IdKqQD",
+  {id:"reis", out:"2026-12-17", t:"Els Reis", when:"5 i 6 de gener", m:0, col:"#1e88e5", status:"ok", url:"https://amzn.eu/d/07IdKqQD",
    trad:"La nit del 5 de gener, Melcior, Gaspar i Baltasar arriben d'Orient seguint l'estel. Primer passen per la cavalcada, llançant caramels, i a la nit deixen els regals a cada casa. Els nens els escriuen la carta, i deixen aigua i menjar per als camells.",
    ins:["Melcior, Gaspar i Baltasar, i l'estel","El camell, el patge i el vaixell","La cavalcada, els caramels i la carta","El tortell i una corona per retallar","Laberint, uneix els punts i diploma"]},
-  {id:"festa-major", t:"Festa Major", when:"a cada poble, sobretot a l'estiu", m:7, col:"#fb8c00", status:"ok", url:"https://amzn.eu/d/07MTy4Tt",
+  {id:"festa-major", out:"2026-12-14", t:"Festa Major", when:"a cada poble, sobretot a l'estiu", m:7, col:"#fb8c00", status:"ok", url:"https://amzn.eu/d/07MTy4Tt",
    trad:"Cada poble i cada barri té la seva Festa Major: uns dies en què tothom surt al carrer. Hi ha gegants i capgrossos que ballen, tabalers i grallers que fan música, diables i correfocs, castells, sardanes i focs artificials per acabar.",
    ins:["Gegants, geganta i capgrossos","Tabalers, grallers i la cercavila","Diables, el drac i el correfoc","Castellers, sardana, xocolatada i focs","Una màscara per retallar i diploma"]},
-  {id:"sant-jordi", t:"Sant Jordi", when:"23 d'abril", m:3, col:"#e53935", status:"ok", url:"https://amzn.eu/d/0d9qEgZv",
+  {id:"sant-jordi", out:"2026-12-05", t:"Sant Jordi", when:"23 d'abril", m:3, col:"#e53935", status:"ok", url:"https://amzn.eu/d/0d9qEgZv",
    trad:"El 23 d'abril celebrem Sant Jordi, patró de Catalunya. Diu la llegenda que un cavaller va salvar la princesa d'un drac i que, de la sang del drac, va néixer un roser. Per això avui els carrers s'omplen de parades de llibres i de roses, i ens regalem una cosa i l'altra.",
    ins:["El drac, la princesa i Sant Jordi amb el seu cavall","La rosa que neix de la llegenda","Les parades de llibres i de roses al carrer","Laberint, uneix els punts, corona i diploma"]}
 ];
+/* ordre: primer els disponibles (el més nou primer), després els que sortiran (el més proper primer) */
+books.sort((a, b) => (a.status === "ok") !== (b.status === "ok") ? (a.status === "ok" ? -1 : 1)
+  : a.status === "ok" ? b.out.localeCompare(a.out) : a.out.localeCompare(b.out));
 const status = {ok:["Disponible","",""], soon:["7 de gener","soon","A Amazon el 7 de gener"], next:["20 de gener","next","A Amazon el 20 de gener"]};
 const abans = {"sant-jordi":1,"festa-major":1,"reis":1,"carnestoltes":1};
 const $ = s => document.querySelector(s);
